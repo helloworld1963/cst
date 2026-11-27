@@ -1,0 +1,74 @@
+A. Design a simple neural network with 1 input node and 1 output node. Calculate the net input (yin) and apply the binary activation function.
+
+
+Code:
+%pip install numpy torch  
+x = float(input("Enter the input X: ")) 
+w = float(input("Enter the weight W: ")) 
+yin = x * w 
+if yin > 0: 
+    y = 1 
+else: 
+    y = 0 
+print("Input X = ", x) 
+print("Weight W = ", w) 
+print("Net Input yin = ", yin) 
+print("Output Y = ", y)
+
+
+
+
+
+
+B. Implement a neural network using both binary and bipolar sigmoidal activation function with 2 input and 1 output node. Also include bias.
+
+Code:
+
+import math 
+x1 = float(input("Enter the input X1: ")) 
+x2 = float(input("Enter the input X2: ")) 
+w1 = float(input("Enter the weight W1: "))  
+w2 = float(input("Enter the weight W2: ")) 
+bias = float(input("Enter bias: ")) 
+yin = (x1*w1) + (x2*w2) + bias 
+#binary sigmoidal activation function range(0,1) 
+ybin = 1/(1+ math.exp(-yin)) 
+#bipolar sigmoidal activation function range(-1,1) 
+ybipolar = (2/(1+ math.exp(-yin))) + 1 
+print("Input X1 = ", x1) 
+print("Input X2 = ", x2) 
+print("Weight W1 = ", w1) 
+print("Weight W2 = ", w2)  
+print("Bias = ", bias) 
+print("Net Input yin = ", yin) 
+print("Output BINARY SIGMOIDAL FUNCTION Y = ", ybin) 
+print("Output BIPOLAR SIGMOIDAL FUNCTION Y = ", ybipolar)
+
+
+
+
+
+C. Write a program to demonstrate the inverse of matrix using linear algebra library 
+
+Code:
+
+import numpy as np 
+A = np.array([[1, -1, 2], 
+[4, 0, 6], 
+[0, -1, 1]]) 
+invmatrix = np.linalg.inv(A) 
+print("Matrix:\n", A) 
+print("Shape of matrix: ", A.shape) 
+print("Inverse of Matrix:\n", invmatrix)
+
+
+
+D. Demonstrate the concept of tensors in python using Torch 
+
+Code:
+import torch 
+a = torch.Tensor([26]) 
+print(type(a)) 
+print("Shape: ", a.shape)
+
+

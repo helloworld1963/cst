@@ -1,0 +1,92 @@
+A- Scalar 
+B- Vectors 
+C- Matrix 
+D- Performing matrix multiplication and finding eigen vectors and eigen values using Tensorflow
+
+
+A1-Code
+
+%pip install numpy pandas tensorflow torch scikit-learn 
+a = 5 
+b = 7.5 
+print(type(a)) 
+print(type(b)) 
+add = a + b 
+print("Addition: ", add) 
+sub = a - b 
+print("Subtraction: ", sub) 
+mul = a * b 
+print("Multiply: ", mul) 
+div = a / b 
+print("Division: ", div)
+
+
+
+
+import numpy as np   
+def isscalar(num):  
+    if isinstance(num,np.generic):  
+        return True  
+    else:  
+        return False  
+print(np.isscalar(3.7))  
+print(np.isscalar([32,33,34,35]))  
+print(np.isscalar(False))
+
+
+
+
+
+B1- Code:
+
+import numpy as np 
+x = [1, 2, 3]  
+y = [4, 5, 6] 
+print("Concatenation '+':", x + y) 
+print("Addition:", np.add(x, y))  
+print("Cross Product:", np.cross(x, y))
+
+
+
+C1- Code:
+
+import numpy as np  
+x = np.matrix([[1,2],   
+[3,4]])  
+y = np.matrix([[5,6],  
+[7,8]]) 
+print("Matrix 1: ", x)  
+print("Matrix 2: ", y)  
+#shape  
+print("Shape matrix 1: ",x.shape)  
+print("Shape matrix 2: ",y.shape)  
+#matrix Multiplication  
+print("Matrix multiplication: ", np.matmul(x,y))  
+#Matrix Transpose  
+print("Matrix 1 Transpose: ", np.transpose(x))  
+#Matrix Addition  
+print("Matrix Addition: ", np.add(x,y))
+
+
+
+D. Performing matrix multiplication and finding eigen vectors and eigen values using Tensorflow.
+
+Code:
+#%pip install numpy pandas tensorflow torch scikit-learn
+import tensorflow as tf 
+print("Matrix Multiplication Demo") 
+x = tf.constant([1, 2, 3, 4, 5, 6], shape=[2, 3]) 
+print("Matrix 1:\n", x) 
+y = tf.constant([7, 8, 9, 10, 11, 12], shape=[3, 2]) 
+print("Matrix 2:\n", y) 
+z = tf.matmul(x, y) 
+print("Product: ", z) 
+e_matrix = tf.random.uniform( 
+[2, 2], minval=3, maxval=10, dtype=tf.float32 
+) 
+# Make the matrix symmetric for eigh() 
+e_matrix = (e_matrix + tf.transpose(e_matrix)) / 2 
+print("Matrix A:\n", e_matrix) 
+eigen_values, eigen_vectors = tf.linalg.eigh(e_matrix) 
+print("Eigen Vectors:\n", eigen_vectors) 
+print("\nEigen Values:\n", eigen_values)

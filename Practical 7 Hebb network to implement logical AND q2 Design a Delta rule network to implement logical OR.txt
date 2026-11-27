@@ -1,0 +1,58 @@
+Q1. Design a Hebb network to implement logical AND function with bipolar
+
+w1 = 0 
+w2 = 0 
+b = 0 
+x1 = [1, 1, -1, -1] 
+x2 = [1, -1, 1, -1] 
+y = [1, -1, -1, -1] 
+print("Training Set:") 
+print("x1: ", x1) 
+print("x2: ", x2) 
+print("Target(y): ", y) 
+for i in range(4): 
+    w1 = w1 + x1[i] * y[i] 
+    w2 = w2 + x2[i] * y[i] 
+    b = b + y[i] 
+print("Training pair ", i + 1) 
+print("w1new: ", w1) 
+print("w2new: ", w2) 
+print("bnew: ", b) 
+print("Final weights:") 
+print(w1) 
+print(w2) 
+print(b)
+
+
+
+Q2. Design a Delta rule network to implement logical OR function with bipolar inputs and targets.
+
+Code:
+x1 = [1, 1, -1, -1]  
+x2 = [1, -1, 1, -1]  
+y = [1, 1, 1, -1] 
+print("Training Set:") 
+print("x1: ", x1) 
+print("x2: ", x2) 
+print("Target(y): ", y) 
+print("Initializing the weights, bias and learning rate:") 
+w1 = 0.1  
+w2 = 0.1 
+b = 0.1 
+a = 0.1 
+print("w1:", w1, "\tw2:", w2, "\tb:", b, "\t alpha:", a) 
+print("x1\tx2\t yin\t target\t w1new\t w2new\t bnew") 
+for i in range(4):  
+    yin = b + (x1[i] * w1) + (x2[i] * w2) 
+    dw1 = a * (y[i] - yin) * x1[i] 
+    dw2 = a * (y[i] - yin) * x2[i] 
+    db = a * (y[i] - yin) 
+    w1 = w1 + dw1 
+    w2 = w2 + dw2 
+    b = b + db 
+print(x1[i], "\t", x2[i], "\t", 
+round(yin, 2), "\t", 
+y[i], "\t", 
+round(w1, 2), "\t", 
+round(w2, 2), "\t", 
+round(b, 2))

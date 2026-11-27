@@ -1,0 +1,73 @@
+ Implementing regularization to avoid over-fitting in binary classification.
+
+Code:
+%pip install pandas scikit-learn
+
+import urllib.request
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+
+
+# Download dataset
+url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv"
+
+save_path = r"D:\iris.csv"
+
+urllib.request.urlretrieve(url, save_path)
+
+print("CSV file downloaded successfully!")
+
+# Reading dataset
+name = [
+    'sepal-length',
+    'sepal-width',
+    'petal-length',
+    'petal-width',
+    'Class'
+]
+
+dataset = pd.read_csv(save_path)
+
+# Displaying dataset
+print(dataset.head())
+print(dataset.shape)
+
+X = dataset.drop('species', axis=1)
+Y = dataset['species']
+
+# Splitting train and test dataset
+x_train, x_test, y_train, y_test = train_test_split(
+    X, Y,
+    test_size=0.2,
+    random_state=0
+)
+
+# Standardizing data
+sc = StandardScaler()
+
+x_train = sc.fit_transform(x_train)
+x_test = sc.transform(x_test)
+
+# Display train and test dataset
+print("Dataset before PCA")
+print(x_train)
+print(x_test)
+
+# Creating PCA object
+pca = PCA()
+
+x_train = pca.fit_transform(x_train)
+x_test = pca.transform(x_test)
+
+# Giving principal components 2
+pca = PCA(n_components=2)
+
+x_train = pca.fit_transform(x_train)
+x_test = pca.transform(x_test)
+
+print("\nDataset After PCA")
+print(x_train)
+print(x_test)
+

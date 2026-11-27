@@ -1,0 +1,39 @@
+Practical 5 Implementing deep neural network for performing binary classification task
+
+
+
+import numpy as np
+import pandas as pd
+from keras.layers import Dense
+from keras.models import Sequential
+
+# Load the dataset directly from GitHub (no local file needed in Colab)
+url = "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv"
+dataset = pd.read_csv(url, header=None).values
+
+print(dataset)
+
+# Split into input (X) and output (Y)
+X = dataset[:, 0:8]
+Y = dataset[:, 8]
+print(X)
+print(Y)
+
+# Creating model
+model = Sequential()
+model.add(Dense(12, input_dim=8, activation='relu'))
+model.add(Dense(8, activation='relu'))
+model.add(Dense(1, activation='sigmoid'))
+
+# Compiling and fitting model
+model.compile(loss='binary_crossentropy', optimizer='adam', metrics=['accuracy'])
+model.fit(X, Y, epochs=150, batch_size=10)
+
+# Evaluating accuracy (evaluate returns [loss, accuracy])
+loss, accuracy = model.evaluate(X, Y)
+print("Loss:", loss)
+print("Accuracy of model is: ", accuracy * 100, "%")
+
+# Prediction
+prediction = model.predict(X)
+print(prediction)
